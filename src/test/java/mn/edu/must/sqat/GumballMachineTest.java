@@ -167,4 +167,15 @@ class GumballMachineTest {
         assertEquals(3, m.getGumballs());
         assertEquals(0, m.getDispensed());
     }
+
+    // ---- Регресс: Хэсэг C-ийн хамгийн богино сөрөг жишээ ----
+    // new GumballMachine(1); insertCoin; turnCrank  =>  I3 зөрчигдсөн байсан
+    @Test
+    void regression_lastGumballSold_clearsCoin_invariantI3() {
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        m.turnCrank();
+        assertEquals(State.SOLD_OUT, m.getState());
+        assertFalse(m.hasCoin());   // I3: hasCoin == (state == READY)
+    }
 }
